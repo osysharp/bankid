@@ -1,0 +1,15 @@
+namespace Osysharp.BankId;
+
+/// What `/collect` answers.
+///
+/// ⛔ `Status` IS THE WHOLE PROTOCOL: `pending` (keep polling), `complete` (done — read `Completion`), `failed` (stop).
+///    A caller that only checks for an exception has written a flow that treats an expired order as a success.
+public class BankIdCollectResult {
+  [ExternalName("orderRef")] public string? OrderRef;
+  [ExternalName("status")] public string? Status;
+  /// WHY, in BankID's own vocabulary — `outstandingTransaction`, `userSign`, `userCancel`, `expiredTransaction`,
+  /// `startFailed`, `certificateErr`. It is what a page should turn into a sentence for the user, and the reason this
+  /// kit does not collapse it into a bool.
+  [ExternalName("hintCode")] public string? HintCode;
+  [ExternalName("completionData")] public BankIdCompletion? Completion;
+}

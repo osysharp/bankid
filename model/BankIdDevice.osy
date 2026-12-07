@@ -1,0 +1,6 @@
+namespace Osysharp.BankId;
+
+/// The device the order ran on.
+public class BankIdDevice {
+  [ExternalName("ipAddress")] public string? IpAddress;
+}

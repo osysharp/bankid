@@ -1,0 +1,10 @@
+namespace Osysharp.BankId;
+
+/// What goes UP for `/auth` and `/sign`. Built by the client rather than by the app, so the base64 rule below is kept
+/// in one place instead of at every call site.
+public class BankIdRequest {
+  [ExternalName("endUserIp")] public string EndUserIp = "";
+  [ExternalName("userVisibleData")] public string? UserVisibleData;
+  [ExternalName("userNonVisibleData")] public string? UserNonVisibleData;
+  [ExternalName("userVisibleDataFormat")] public string? UserVisibleDataFormat;
+}

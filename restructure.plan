@@ -1,0 +1,65 @@
+# restructure.plan — Osysharp.BankId
+# Written by `osy restructure --plan`. It changes no source: review it in a diff, then choose
+#   a home: add `pin <Name> -> <Type>` under "pins";
+#   a name: edit the third column of its line in the rename list;
+#   a class or an actor stays a type where it is: add `keep <Name>` under "pins";
+#   a narrower member: add `private <Name>` or `internal <Name>` under "pins" (the tool never narrows by itself).
+# Run `osy restructure --plan` again: it keeps your lines and checks each one.
+# `osy restructure --apply` moves exactly the rows below, and refuses a plan the code no longer gives.
+#
+# folder: the whole package
+# 9 declarations: 0 given a home (0 as instance members, 0 beside their type), 0 tied, 0 with no home, 9 stay.
+# names: 0 renamed, 0 need a name, 0 keep theirs.
+
+## dependents — 3 projects use the package: read for what they name, rewritten by --apply, checked and tested with it
+../../Apps/grounds-and-grapes   app
+../shop-age-check-bankid        package
+../shop-age-check-bankid/tests  app
+
+## docs — 1 page read, 2 osy samples: rewritten by --apply through the same map; a part of a sample that does not parse is left as it is
+README.md
+
+## homes — name, kind, home, as; why; how many references name it
+
+## files — each goes to a file of its own, named after it, beside the one it leaves (the layout: a file is about one thing)
+BankIdRequest           class     -> model/BankIdRequest.osy # from model/BankIdClient.osy
+BankIdOrderRefRequest   class     -> model/BankIdOrderRefRequest.osy # from model/BankIdClient.osy
+BankIdOrder             class     -> model/BankIdOrder.osy   # from model/BankIdWire.osy
+BankIdUser              class     -> model/BankIdUser.osy    # from model/BankIdWire.osy
+BankIdDevice            class     -> model/BankIdDevice.osy  # from model/BankIdWire.osy
+BankIdCompletion        class     -> model/BankIdCompletion.osy # from model/BankIdWire.osy
+BankIdCollectResult     class     -> model/BankIdCollectResult.osy # from model/BankIdWire.osy
+BankIdError             class     -> model/BankIdError.osy   # from model/BankIdWire.osy
+
+## stays
+BankIdClient            class     # a class with behaviour stays its own type
+BankIdCollectResult     class     # kept a type of its own: your `keep` line
+BankIdCompletion        class     # kept a type of its own: your `keep` line
+BankIdDevice            class     # kept a type of its own: your `keep` line
+BankIdError             class     # kept a type of its own: your `keep` line
+BankIdOrder             class     # kept a type of its own: your `keep` line
+BankIdOrderRefRequest   class     # kept a type of its own: your `keep` line
+BankIdRequest           class     # kept a type of its own: your `keep` line
+BankIdUser              class     # kept a type of its own: your `keep` line
+
+## ties — nothing is guessed: each stays where it is until you pin it
+
+## no home — nothing ties it to one of the folder's types; it stays
+
+## could be instance — its first parameter is its home, but it is published by name, a saga undo calls it, it has overloads, a caller passes null or it is [JudgedFor] a parameter, so it stays static
+
+## could be private — every reference is inside its home; the tool never narrows, a reviewer may (`private <Name>` under "pins")
+
+## internal components — public, and drawn only by the package's own components: --apply writes `internal component` (a public component is the package's surface; draw it from an app, or name it in the package's docs, to keep it public)
+
+## pins
+keep BankIdCollectResult
+keep BankIdCompletion
+keep BankIdDevice
+keep BankIdError
+keep BankIdOrder
+keep BankIdOrderRefRequest
+keep BankIdRequest
+keep BankIdUser
+
+## rename list — old name, the tool's proposal, the name it gets. Edit the third column to choose another.

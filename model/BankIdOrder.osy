@@ -1,0 +1,20 @@
+namespace Osysharp.BankId;
+
+// The BankID RP API v6.0 on the wire. Requests and responses are both JSON here — unlike Stripe, which takes forms.
+
+/// What `/auth` and `/sign` answer: the handles that drive everything afterwards.
+///
+/// ⚠ `orderRef` IS `[ExternalName]`d ONTO A MEMBER CALLED SOMETHING ELSE only where it must be; a materialized class
+/// gets an implicit `Id`, so nothing here may be called `Id`.
+public class BankIdOrder {
+  /// The handle for `Collect` and `Cancel`. Keep it for as long as the order is running and no longer.
+  [ExternalName("orderRef")] public string? OrderRef;
+  /// For SAME-DEVICE start: build `bankid:///?autostarttoken=<this>&redirect=<url>` and send the browser there.
+  [ExternalName("autoStartToken")] public string? AutoStartToken;
+  /// For OTHER-DEVICE start: with `QrStartSecret`, this drives the animated QR. See `BankIdClient.QrData`.
+  [ExternalName("qrStartToken")] public string? QrStartToken;
+  /// ⛔ A SECRET, AND IT MUST NOT REACH THE BROWSER. The QR the user scans is derived FROM it, once per second, on
+  /// the server. Sending the secret itself to the page would let anyone watching rebuild every future QR for the
+  /// order — which is exactly the hijack the animation exists to prevent.
+  [ExternalName("qrStartSecret")] public string? QrStartSecret;
+}

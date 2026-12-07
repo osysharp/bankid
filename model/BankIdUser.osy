@@ -1,0 +1,10 @@
+namespace Osysharp.BankId;
+
+/// Who signed, once an order completes.
+public class BankIdUser {
+  /// The Swedish personal number, twelve digits, no separator.
+  [ExternalName("personalNumber")] public string? PersonalNumber;
+  [ExternalName("name")] public string? Name;
+  [ExternalName("givenName")] public string? GivenName;
+  [ExternalName("surname")] public string? Surname;
+}

@@ -1,0 +1,16 @@
+namespace Osysharp.BankId;
+
+/// Everything a COMPLETED order carries.
+///
+/// ⚑ `Signature` and `OcspResponse` are the cryptographic evidence that this happened. Most apps never look at them
+/// and should still STORE them: they are what an auditor, a dispute or a regulator asks for later, and they cannot be
+/// recovered from BankID afterwards. The kit hands them over rather than dropping them for being unused.
+public class BankIdCompletion {
+  [ExternalName("user")] public BankIdUser? User;
+  [ExternalName("device")] public BankIdDevice? Device;
+  [ExternalName("bankIdIssueDate")] public string? BankIdIssueDate;
+  /// The signature, base64 XML. Evidence — store it.
+  [ExternalName("signature")] public string? Signature;
+  /// The OCSP response proving the certificate was valid at signing time, base64. Evidence — store it.
+  [ExternalName("ocspResponse")] public string? OcspResponse;
+}

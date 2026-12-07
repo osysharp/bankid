@@ -2,20 +2,6 @@ namespace Osysharp.BankId;
 
 using Osysharp.Http;
 
-/// What goes UP for `/auth` and `/sign`. Built by the client rather than by the app, so the base64 rule below is kept
-/// in one place instead of at every call site.
-public class BankIdRequest {
-  [ExternalName("endUserIp")] public string EndUserIp = "";
-  [ExternalName("userVisibleData")] public string? UserVisibleData;
-  [ExternalName("userNonVisibleData")] public string? UserNonVisibleData;
-  [ExternalName("userVisibleDataFormat")] public string? UserVisibleDataFormat;
-}
-
-/// One order reference, for `/collect` and `/cancel`.
-public class BankIdOrderRefRequest {
-  [ExternalName("orderRef")] public string OrderRef = "";
-}
-
 /// Swedish BankID. Hold one on the app and drive an order through it:
 ///
 ///   BankIdClient Bank() {

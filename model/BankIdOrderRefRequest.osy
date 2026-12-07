@@ -1,0 +1,6 @@
+namespace Osysharp.BankId;
+
+/// One order reference, for `/collect` and `/cancel`.
+public class BankIdOrderRefRequest {
+  [ExternalName("orderRef")] public string OrderRef = "";
+}

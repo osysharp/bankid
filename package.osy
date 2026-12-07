@@ -11,11 +11,12 @@
 //   and chooses the one it talks to with `BaseUrl`. The grant is the app's statement about where its users'
 //   identities go; which of the two is live is its setting.
 package Osysharp.BankId {
-  version "0.2.0";
-  minPlatform "0.14.0";
+  version "0.3.0";
+  minPlatform "0.28.0";
   summary     "Swedish BankID — auth and sign with animated QR or autostart, over mutual TLS.";
 
   model "model/*.osy";
+  layout "Osysharp.BankId" members;
   use Osysharp.Http;
 
   egress "appapi2.bankid.com";

@@ -1,0 +1,8 @@
+namespace Osysharp.BankId;
+
+/// What BankID says when it refuses. `errorCode` is the machine-readable one — `alreadyInProgress`,
+/// `invalidParameters`, `unauthorized`, `notFound`, `requestTimeout`, `maintenance`.
+public class BankIdError {
+  [ExternalName("errorCode")] public string? ErrorCode;
+  [ExternalName("details")] public string? Details;
+}
